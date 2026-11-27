@@ -1,10 +1,10 @@
 # User-Driven AI Development (UDAD)
 
-## UDAD · 用户驱动式 AI 研发
+## UDAD · 用户驱动式 AI 研发（0→1 到 1→10 研发与验证框架）
 
-> **核心原则**：人类退出不擅长的专业决策，回归真实用户与风控官身份；AI 承担产品调研、设计、开发、审查与迭代，人类通过设定止损红线与真实使用体验判断产品价值。
+> **核心原则**：在 0→1 到 1→10 的产品验证阶段，人类退出不擅长的工程实现决策，回归**真实用户**与**风控官**身份；通过减法否决权、托管硬护栏、自动化回归锁和空白记忆三方审查管住底线，把调研、设计、开发、审查与迭代交给多 AI 协作，用真实使用体验判断产品价值。
 >
-> **Core Principle**: Humans step away from specialized engineering decisions beyond their expertise and return to the roles of real users and risk controllers. AI takes responsibility for product research, design, development, cross-review, and iteration, while humans define non-negotiable boundaries and evaluate product value through actual use.
+> **Core Principle**: From 0→1 prototyping to 1→10 validation, humans step away from engineering decisions beyond their expertise and return to the roles of **real users** and **risk controllers**. Using scope kill-gates, managed guardrails, automated regression locks, and clean-context third-party AI reviews, humans guard non-negotiable boundaries while delegating research, design, coding, and iteration to AI—evaluating product value through real-world use.
 
 ---
 
@@ -14,53 +14,64 @@
 
 当 AI 在调研、设计、架构和编码上的平均水平已经高于普通使用者时，非技术背景的人拼命去学提示词技巧、前端框架、数据库和架构术语，往往不仅学习周期漫长，**还会用自己有限的审美和认知，锁死 AI 原本更大的解空间**。
 
-UDAD 提出一次身份降维与分工重构：**AI 时代，人类不必先成为开发者，甚至不必成为产品经理——只需要回归「真实用户 + 风控官」**。
+UDAD 提出一次身份降维与分工重构：**在 0→1 验证期，人类不必先成为开发者，甚至不必成为产品经理——只需要回归「真实用户 + 风控官」**。
 
-- **对外（体验侧）**：以零基础真实用户的身份使用产品，把自己的困惑、卡点和操作障碍当成最高信噪比的反馈信号。
-- **对内（风险侧）**：像大公司的风控部或交易员一样，不啃底层代码，但死死守住价值底线与最大止损线。
+- **对外（体验侧）**：先拿自己的首轮零基础视角排雷，再用「新鲜小白接力」持续盲测，把真实困惑和卡点当成最高信噪比的反馈信号。
+- **对内（风险侧）**：像风控部或交易员一样，不啃底层代码，但靠**托管央厨 + 确定性安全扫描 + 空白记忆撞击测试**死死守住止损红线。
 
 ---
 
-### 五大核心支柱
+### 五大核心支柱（v0.3）
 
-1. **外行干预悖论 & 无知资产化**：外行的微观技术干预会拉低产品上限；反过来，零基础视角摆脱了「知识的诅咒」，恰恰是面向大众产品最稀缺的可用性测试资产。
-2. **需求锚点原则**：Idea 必须由真实人类发起。AI 存在「需求幻觉」，脱离真实人类痛点会虚构出大量伪需求。
-3. **风控与撞击原则**：人类用零技术术语的「红线清单」划定止损边界；验收不靠读代码，而是引入**空白记忆的三方审查 AI**做**破坏性演示（Crash Test）**。
-4. **不进后厨原则**：用户只当食客、只报真实症状（看不懂、找不到、不醒目），不进后厨教厨师怎么炒菜；把大白话翻译成技术改动是 AI 团队的本分。
-5. **二分破局与群体演化**：有成熟竞品就向「大饭店」学习校准；无成熟竞品就利用 AI 低成本「抽卡」出多版样板，小范围免费投放给真实大众试用，用**统计学**抓最大痛点，靠**习惯论**守住基本盘。
+1. **外行干预悖论 & 新鲜小白接力**：外行的微观技术干预会锁死 AI 解空间；零基础视角能打破「知识的诅咒」，但创作者自己的首轮红利在第一轮后就会衰减，必须通过「新鲜小白接力（Fresh Eyes）」持续补充没见过产品的新鲜样本。
+2. **需求锚点 & 减法否决门禁（Kill Gate）**：Idea 必须来自真实人类（防 AI 需求幻觉）。在写代码前，人类先给「1 条最小任务路径 + 不做清单」，并在 AI 调研后用红笔划掉多余功能，把过度设计掐死在开工前。
+3. **三重硬护栏（风控与撞击原则）**：人类用零技术术语定 5 条止损红线，但绝不只靠大模型“嘴上查代码”——高危模块（鉴权/支付/云账单封顶）强制外包给成熟托管平台；三方**空白记忆审查 AI** 必须同时运行**确定性安全扫描工具**与**破坏性演示（Crash Test）**。
+4. **不进后厨 & 回归锁（文档是资产，代码是耗材）**：用户只当食客、只报真实症状，不教厨师怎么炒菜；同时把每次验收通过的核心流程固化为**自动化回归测试锁**，防止 AI 修 A 坏 B。连修 3 轮仍打地鼠时，保留已验证文档，直接扔掉烂代码重写。
+5. **外部破局 & 两级漏斗**：有成熟竞品就向「大饭店」学；无竞品则抽卡出多套样板后**先内部自筛到 1 套**，再找 **5 个高信任种子用户做定性盲测**，跑顺手后再对外放量，用**统计学**抓最大痛点，靠**习惯论**守住基本盘。
 
 ---
 
 ### 协作闭环
 
 ```text
-[1. 人类提出 Idea 与红线]  —— 锚定真实需求，划定资金/隐私/不可逆/合规止损线
+[1. 人类提出 Idea、最小路径、不做清单与 5 条红线]
             │
             ▼
-[2. 多 AI 调研、设计与开发] —— 取长补短分工实现，交付可实际运行的 Demo
+[2. 减法否决门禁] —— AI 调研后先列 3–5 句大白话功能，人类划掉多余项再写代码
             │
             ▼
-[3. 空白记忆三方审查 AI]    —— 不看开发上下文，照着红线做「破坏性演示」
+[3. 多 AI 开发 + 托管央厨 + 自动化回归锁] —— 高危模块用成熟托管，过审流程锁进回归脚本
             │
             ▼
-[4. 人类以真实用户试用]     —— 不进后厨，只报真实任务中的困惑、卡点与障碍
+[4. 空白记忆三方审查] —— 确定性安全/密钥扫描 + 照红线做「破坏性演示 Crash Test」
             │
             ▼
-[5. 返工瘦身 / 外部破局]    —— 持续清理冗余代码；遇僵局则「学大饭店」或「抽卡公测」
+[5. 真实用户试用] —— 首轮创作者排雷 → 后续「新鲜小白接力」，不进后厨只报症状
             │
-            └─────────────────── 统计学筛最大痛点，循环迭代 ───────────────────┘
+            ▼
+[6. 破局与演化] —— 连修 3 轮打地鼠则推倒重写；有竞品学大饭店，无竞品走「自筛 → 5人盲测 → 放量统计学」
 ```
+
+---
+
+### 三阶段毕业路线（Graduation Path）
+
+UDAD 是 **0→1 到 1→10 的研发与验证框架**，不是替代大型软件工程（SDLC）的银弹：
+
+| 阶段 | 产品形态 | UDAD 扮演的角色 | 必须触发的硬机制 |
+| --- | --- | --- | --- |
+| **0→1** | 个人工具 / 极简原型 | 主力研发与验证框架 | 减法门禁 + 自动化回归锁 + 代码可抛弃重写 |
+| **1→10** | 种子用户 / 轻商业化 | 体验驱动与快速迭代层 | 新鲜小白接力 + 托管央厨（鉴权/支付/账单封顶）+ 确定性安全扫描 |
+| **10→100** | 严肃规模化商业 / 大量真金白银与敏感数据 | 退居前端体验与需求验证层 | 正式引入专业人类工程师接管底层架构与外部安全审计 |
 
 ---
 
 ### 文档导航（可扩展结构）
 
-本仓库按「理论 → 实操 → 边界 → 真实案例」分层维护，后续将随着 Ray 的实际 AI 研发实践持续演进：
-
-- [理论深度篇 · docs/THEORY.md](docs/THEORY.md) — 完整阐述 UDAD 的核心命题、角色分工与演化逻辑
-- [实操工作流 · docs/WORKFLOW.md](docs/WORKFLOW.md) — 零术语「5 条红线清单」、空白记忆三方破坏性审查规范、迭代瘦身与反馈筛选
-- [适用边界与自我挑刺 · docs/BOUNDARIES.md](docs/BOUNDARIES.md) — 明确不适用领域、已知脆弱点与当前回应
-- [真实案例库 · cases/README.md](cases/README.md) — 面向未来实战的案例索引与标准化记录模板（持续扩充）
+- [理论深度篇 · docs/THEORY.md](docs/THEORY.md) — 完整阐述 UDAD v0.3 的核心命题、角色分工、补丁逻辑与演化路径
+- [实操工作流 · docs/WORKFLOW.md](docs/WORKFLOW.md) — 6 步实操闭环、减法门禁、5 条零术语红线清单、三重硬护栏与回归锁规范
+- [适用边界与三方挑刺记录 · docs/BOUNDARIES.md](docs/BOUNDARIES.md) — 明确不适用领域、v0.2 被空白记忆三方 AI 撞穿的 5 个漏洞及 v0.3 修补记录
+- [真实案例库 · cases/README.md](cases/README.md) — 面向实战的案例索引与标准化记录模板（持续扩充）
 
 ---
 
@@ -68,7 +79,7 @@ UDAD 提出一次身份降维与分工重构：**AI 时代，人类不必先成�
 
 - **提出者**：Ray（[@ray404butworks](https://github.com/ray404butworks)）
 - **首次记录日期**：2026-11-27
-- **当前版本**：v0.2（随真实项目实践持续更新）
+- **当前版本**：v0.3（由空白记忆三方审查 AI 对 v0.2 发起 5 点压力测试后迭代升级，持续随真实项目实践更新）
 - **说明**：这套方法论是从我作为一个普通 AI 使用者的真实实践里长出来的，不是象牙塔里的论文，还在边用边改。欢迎拿去试、欢迎直接来挑刺，也欢迎用真实项目里的踩坑把它一起磨扎实。
 
-*Note: UDAD grew out of real-world practice as an everyday AI user, not an ivory-tower paper. It is a living framework—try it, challenge it, and help sharpen it with real cases.*
+*Note: UDAD grew out of real-world practice as an everyday AI user, not an ivory-tower paper. v0.3 was upgraded directly after a clean-context third-party AI stress-tested v0.2 and exposed 5 structural flaws. Try it, challenge it, and help sharpen it with real cases.*
